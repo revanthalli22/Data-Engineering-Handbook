@@ -1,0 +1,35 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Credentials and secrets
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# Generated database and large output files
+*.sqlite
+*.db
+
+# Temporary files
+*.tmp
+*.bak
