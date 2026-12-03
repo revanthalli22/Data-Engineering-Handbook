@@ -1,24 +1,42 @@
-# Python Variables – Complete Notes
+# Python Variables and Data Types – Complete Reference Notes
 
-## 1. Introduction to Variables
+## 1. Introduction to Python
+
+Python is a high-level, general-purpose programming language.
+
+It is widely used for:
+- Data Engineering
+- Data Science
+- Machine Learning
+- Web Development
+- Automation
+- API Development
+- Data Analysis
+
+Python is popular because its syntax is readable and relatively easy to learn.
+
+### Why Python is important in Data Engineering
+
+Python helps Data Engineers:
+- Extract data from different sources.
+- Transform and clean data.
+- Load data into databases and data warehouses.
+- Automate ETL pipelines.
+- Process CSV, JSON and Parquet files.
+- Connect to APIs and databases.
+- Work with Pandas, NumPy and PySpark.
+
+## 2. What is a Variable?
 
 A variable is a name that refers to a value in a Python program.
 
-Variables allow programmers to store, access, reuse and modify data while executing a program.
-
-### Why do we need variables?
-
-Consider a program that processes employee information.
-
-Without variables, we might repeatedly write the employee's name, salary and department throughout the program.
-
-Using variables, we can store the information once and reuse it whenever required.
+Variables allow us to store, access, reuse and modify data.
 
 Example:
 
 ```python
 employee_name = "Revanth"
-salary = 30000
+salary = 35000
 department = "Data Engineering"
 
 print(employee_name)
@@ -30,11 +48,32 @@ Output:
 
 ```text
 Revanth
-30000
+35000
 Data Engineering
 ```
 
-## 2. Variable Syntax
+Explanation:
+
+- `employee_name` is a variable.
+- `"Revanth"` is its value.
+- `=` is the assignment operator.
+- `print()` displays the value.
+
+### Why do we need variables?
+
+Consider an ETL application that processes customer records.
+
+We may need to store:
+- Source database.
+- Target database.
+- Customer ID.
+- Number of extracted records.
+- Number of loaded records.
+- Pipeline status.
+
+Variables allow us to store these values and reuse them throughout the program.
+
+## 3. Variable Syntax
 
 General syntax:
 
@@ -42,83 +81,33 @@ General syntax:
 variable_name = value
 ```
 
-Explanation:
-
-- `variable_name`: Name given to the variable.
-- `=`: Assignment operator.
-- `value`: Data assigned to the variable.
-
-Example:
+Examples:
 
 ```python
 name = "Revanth"
 age = 25
-salary = 35000
+salary = 35000.50
+is_active = True
 ```
 
-Python associates each variable name with its assigned value.
+Python determines the data type from the assigned value.
 
-## 3. Assignment Operator (=)
+## 4. Assignment and Reassignment
 
-The assignment operator assigns a value to a variable.
+### Assignment
 
-Example:
-
-```python
-number = 100
-```
-
-Here, the value `100` is assigned to the variable `number`.
-
-Important: `=` is an assignment operator, not an equality comparison operator.
-
-Equality comparison uses `==`, which we will study in operators.
-
-## 4. Printing Variables
-
-The `print()` function displays information on the screen.
-
-Example:
-
-```python
-name = "Revanth"
-age = 25
-
-print(name)
-print(age)
-```
-
-Output:
-
-```text
-Revanth
-25
-```
-
-We can also print descriptive messages:
-
-```python
-name = "Revanth"
-
-print("Employee Name:", name)
-```
-
-Output:
-
-```text
-Employee Name: Revanth
-```
-
-## 5. Variable Reassignment
-
-Reassignment means assigning a new value to an existing variable.
-
-Example:
+Assignment means giving a value to a variable.
 
 ```python
 records = 1000
+```
 
-print(records)
+### Reassignment
+
+Reassignment means assigning a new value to an existing variable.
+
+```python
+records = 1000
 
 records = 2500
 
@@ -128,71 +117,47 @@ print(records)
 Output:
 
 ```text
-1000
 2500
 ```
 
 The variable now refers to the updated value.
 
-## 6. Python Is Dynamically Typed
+## 5. Dynamic Typing
 
-Python is a dynamically typed programming language.
+Python is dynamically typed.
 
-This means we do not need to explicitly declare a variable's data type before assigning a value.
+This means we do not need to declare the data type explicitly before assigning a value.
 
 Example:
 
 ```python
 value = 100
+print(type(value))
 
 value = "Python"
+print(type(value))
 
 value = 25.5
-
-print(value)
+print(type(value))
 ```
 
 Output:
 
 ```text
-25.5
-```
-
-Python determines the type of the value at runtime.
-
-The same variable name can refer to values of different types at different points in the program.
-
-## 7. Checking the Type of a Variable
-
-Python provides the built-in `type()` function to identify the type of a value.
-
-Example:
-
-```python
-name = "Revanth"
-age = 25
-salary = 35000.50
-
-print(type(name))
-print(type(age))
-print(type(salary))
-```
-
-Output:
-
-```text
-<class 'str'>
 <class 'int'>
+<class 'str'>
 <class 'float'>
 ```
 
-Data types will be covered in detail in the next topic.
+Python determines the type at runtime.
 
-## 8. Rules for Naming Variables
+Important: Python variables can refer to different types of values at different times.
 
-Python follows specific rules for naming variables.
+## 6. Rules for Naming Variables
 
-### Rule 1: Variable names must start with a letter or underscore.
+Python follows naming rules.
+
+### Rule 1: Start with a letter or underscore
 
 Valid:
 
@@ -207,7 +172,7 @@ Invalid:
 1name = "Revanth"
 ```
 
-### Rule 2: Variable names can contain letters, numbers and underscores.
+### Rule 2: Use letters, numbers and underscores
 
 Valid:
 
@@ -216,7 +181,7 @@ employee1 = "Ravi"
 employee_2 = "Kumar"
 ```
 
-### Rule 3: Spaces are not allowed.
+### Rule 3: Spaces are not allowed
 
 Valid:
 
@@ -230,7 +195,7 @@ Invalid:
 employee name = "Revanth"
 ```
 
-### Rule 4: Special characters are not allowed in variable names.
+### Rule 4: Special characters are not allowed
 
 Invalid:
 
@@ -238,9 +203,7 @@ Invalid:
 employee@name = "Revanth"
 ```
 
-### Rule 5: Python is case-sensitive.
-
-Example:
+### Rule 5: Python is case-sensitive
 
 ```python
 name = "Revanth"
@@ -257,11 +220,11 @@ Revanth
 Kumar
 ```
 
-`name` and `Name` are two different identifiers.
+`name` and `Name` are different identifiers.
 
-### Rule 6: Python keywords cannot be used as variable names.
+### Rule 6: Reserved keywords cannot be variable names
 
-Examples of reserved keywords:
+Examples of Python keywords:
 
 - if
 - else
@@ -272,18 +235,19 @@ Examples of reserved keywords:
 - return
 - True
 - False
+- None
 
 Invalid:
 
 ```python
-class = "Data Engineering"
+class = "Python"
 ```
 
-## 9. Python Variable Naming Convention
+## 7. Variable Naming Convention
 
-Python generally follows the snake_case naming convention.
+Python generally follows `snake_case`.
 
-Snake case means using lowercase letters and underscores to separate words.
+Snake case means lowercase words separated by underscores.
 
 Recommended:
 
@@ -298,18 +262,15 @@ customer_id = 101
 Avoid unclear variable names:
 
 ```python
-a = "Revanth"
-x = 5000
-abc = "Success"
+a = 5000
+x = "Success"
 ```
 
-Use meaningful names that explain what the variable represents.
+Use meaningful names that explain the purpose of the variable.
 
-## 10. Multiple Variable Assignment
+## 8. Multiple Variable Assignment
 
-Python allows multiple variables to be assigned in a single statement.
-
-Example:
+Python allows multiple variables to be assigned in one statement.
 
 ```python
 name, age, city = "Revanth", 25, "Chennai"
@@ -327,13 +288,11 @@ Revanth
 Chennai
 ```
 
-Each variable receives its corresponding value.
+The number of variables must match the number of assigned values.
 
-## 11. Assigning the Same Value to Multiple Variables
+## 9. Same Value Assignment
 
-Python also allows one value to be assigned to multiple variables.
-
-Example:
+One value can be assigned to multiple variables.
 
 ```python
 a = b = c = 100
@@ -351,13 +310,11 @@ Output:
 100
 ```
 
-All three variables refer to the assigned value.
+All three variables refer to the same assigned object.
 
-## 12. Variable Unpacking
+## 10. Variable Unpacking
 
-Variable unpacking means assigning individual elements from a collection to multiple variables.
-
-Example:
+Variable unpacking assigns individual elements from an iterable to multiple variables.
 
 ```python
 employee = ("Revanth", 25, "Data Engineering")
@@ -377,15 +334,11 @@ Revanth
 Data Engineering
 ```
 
-The number of variables must match the number of elements when using ordinary unpacking.
+The number of variables must match the number of elements in ordinary unpacking.
 
-We will study tuples and unpacking further in the data structures module.
+## 11. Updating Variables
 
-## 13. Updating Variables Using Their Existing Values
-
-A variable can be updated using its previous value.
-
-Example:
+A variable can be updated using its existing value.
 
 ```python
 total_records = 1000
@@ -401,35 +354,11 @@ Output:
 1500
 ```
 
-Explanation:
+Python calculates the new value and assigns it back to the variable.
 
-1. Initially, `total_records` contains 1000.
-2. Python calculates 1000 + 500.
-3. The result 1500 is assigned back to the variable.
+## 12. Augmented Assignment
 
-This pattern is useful for maintaining counters and accumulating totals.
-
-## 14. Augmented Assignment Operators
-
-Python provides shorter syntax for updating variables.
-
-Example:
-
-```python
-records = 1000
-
-records += 500
-
-print(records)
-```
-
-Output:
-
-```text
-1500
-```
-
-Common augmented assignment operators:
+Augmented assignment operators provide shorter ways to update variables.
 
 | Operator | Meaning |
 |---|---|
@@ -447,24 +376,28 @@ Example:
 number = 10
 
 number += 5
-print(number)  # 15
+print(number)
 
 number -= 3
-print(number)  # 12
+print(number)
 
 number *= 2
-print(number)  # 24
+print(number)
 ```
 
-## 15. Constants in Python
+Output:
 
-A constant is a value that programmers intend to keep unchanged throughout a program.
+```text
+15
+12
+24
+```
 
-Python does not enforce constants in the same way as some other languages.
+## 13. Constants
 
-Instead, programmers use uppercase variable names as a convention.
+A constant is a value that programmers intend not to change.
 
-Example:
+Python does not enforce ordinary variable constants. Uppercase names are used by convention.
 
 ```python
 PI = 3.14159
@@ -472,13 +405,11 @@ MAX_RETRIES = 3
 DATABASE_NAME = "customer_db"
 ```
 
-These names indicate that the values should not normally be changed.
+These names indicate that the values should remain unchanged.
 
-## 16. Deleting a Variable
+## 14. Deleting a Variable
 
-Python provides the `del` keyword to delete a variable name.
-
-Example:
+The `del` keyword deletes a variable name.
 
 ```python
 name = "Revanth"
@@ -488,173 +419,687 @@ print(name)
 del name
 ```
 
-After deleting the variable, trying to access `name` raises a `NameError`.
+Trying to access `name` afterward raises a `NameError`.
 
-## 17. Common Mistakes
+---
 
-### Mistake 1: Using a variable before assigning it
+# PART 2 – PYTHON DATA TYPES
 
-Incorrect:
+## 15. What is a Data Type?
 
-```python
-print(name)
+A data type defines the kind of value represented by an object.
 
-name = "Revanth"
-```
+For example:
+- `100` is an integer.
+- `25.5` is a floating-point number.
+- `"Python"` is a string.
+- `True` is a Boolean value.
 
-Python raises a `NameError` because the variable has not been assigned before use.
+Data types help Python understand what operations can be performed on values.
 
-Correct:
+## 16. Main Categories of Python Data Types
 
-```python
-name = "Revanth"
+| Category | Data type | Example |
+|---|---|---|
+| Numeric | int | `100` |
+| Numeric | float | `25.5` |
+| Numeric | complex | `2 + 3j` |
+| Boolean | bool | `True` |
+| Text | str | `"Python"` |
+| Sequence | list | `[10, 20, 30]` |
+| Sequence | tuple | `(10, 20, 30)` |
+| Sequence | range | `range(5)` |
+| Set | set | `{10, 20, 30}` |
+| Set | frozenset | `frozenset({1, 2})` |
+| Mapping | dict | `{"name": "Revanth"}` |
+| Special | NoneType | `None` |
 
-print(name)
-```
+## 17. Numeric Data Types
 
-### Mistake 2: Using spaces in variable names
+### 17.1 Integer – int
 
-Incorrect:
+An integer is a whole number without a decimal point.
 
-```python
-employee name = "Revanth"
-```
-
-Correct:
-
-```python
-employee_name = "Revanth"
-```
-
-### Mistake 3: Confusing assignment with comparison
-
-Assignment:
+Examples:
 
 ```python
 age = 25
+records = 1000
+temperature = -5
+
+print(type(age))
 ```
 
-Equality comparison:
+Output:
+
+```text
+<class 'int'>
+```
+
+Integer values can be positive, negative or zero.
+
+### 17.2 Float – float
+
+A float represents a number with a decimal point.
+
+Examples:
 
 ```python
-age == 25
+salary = 35000.50
+price = 99.99
+percentage = 85.5
+
+print(type(salary))
 ```
 
-We will explore comparison in the operators module.
+Output:
 
-### Mistake 4: Incorrect capitalization
-
-```python
-employee_name = "Revanth"
-
-print(Employee_Name)
+```text
+<class 'float'>
 ```
 
-This produces a `NameError` because Python treats different capitalization as different identifiers.
+Common applications:
+- Salaries.
+- Product prices.
+- Measurements.
+- Percentages.
+- Financial calculations.
 
-## 18. Important Built-in Functions Related to Variables
+For financial applications requiring exact decimal arithmetic, Python's `decimal.Decimal` is often preferable to binary floating-point.
 
-| Function | Purpose |
-|---|---|
-| `print()` | Displays a value |
-| `type()` | Identifies a value's type |
-| `id()` | Returns an object's identity |
-| `input()` | Accepts input from the user |
+### 17.3 Complex – complex
+
+Complex numbers contain real and imaginary components.
 
 Example:
 
 ```python
-name = input("Enter your name: ")
+number = 2 + 3j
 
-print("Welcome", name)
+print(number)
+print(type(number))
 ```
 
-Example output:
+Output:
 
 ```text
-Enter your name: Revanth
-Welcome Revanth
+(2+3j)
+<class 'complex'>
 ```
 
-Note: `input()` returns text. We will learn how to convert input into numeric values in the data types and type conversion modules.
+Complex numbers are used in scientific and mathematical applications. They are not commonly needed in standard ETL development.
 
-## 19. Real-World Applications of Variables
+## 18. Boolean Data Type – bool
 
-Variables are used in almost every Python application.
+Boolean values represent logical states.
+
+There are only two Boolean values:
+
+- `True`
+- `False`
+
+Example:
+
+```python
+is_active = True
+is_deleted = False
+
+print(type(is_active))
+```
+
+Output:
+
+```text
+<class 'bool'>
+```
+
+Applications:
+- Checking pipeline status.
+- Validating records.
+- Checking whether a file exists.
+- Controlling conditional execution.
+
+Example:
+
+```python
+records_loaded = 1000
+expected_records = 1000
+
+is_valid = records_loaded == expected_records
+
+print(is_valid)
+```
+
+Output:
+
+```text
+True
+```
+
+Important: `True` and `False` must begin with capital letters.
+
+## 19. String Data Type – str
+
+A string is a sequence of characters used to represent text.
+
+Strings can be written using:
+- Single quotes.
+- Double quotes.
+- Triple quotes.
 
 Examples:
 
-1. Web applications – storing usernames and passwords during processing.
-2. Data Engineering – storing source and target table names.
-3. ETL pipelines – maintaining extracted and loaded record counts.
-4. APIs – storing endpoint URLs and response data.
-5. Data processing – maintaining counters, totals and processing results.
-6. Automation – storing file paths, execution status and configuration values.
-
-### Data Engineering Example
-
-Consider an ETL pipeline that extracts customer data from PostgreSQL and loads it into Azure SQL.
-
 ```python
-source_database = "PostgreSQL"
-source_table = "customers"
+name = 'Revanth'
+company = "GainInsights"
 
-target_database = "Azure SQL"
-target_table = "customer_staging"
+description = """Python is used
+for Data Engineering."""
 
-extracted_records = 50000
-loaded_records = 48000
-failed_records = 2000
-
-pipeline_status = "Completed"
-
-print("ETL EXECUTION REPORT")
-print("--------------------")
-print("Source Database:", source_database)
-print("Source Table:", source_table)
-print("Target Database:", target_database)
-print("Target Table:", target_table)
-print("Extracted Records:", extracted_records)
-print("Loaded Records:", loaded_records)
-print("Failed Records:", failed_records)
-print("Pipeline Status:", pipeline_status)
+print(name)
+print(company)
+print(description)
 ```
 
-This demonstrates how variables help maintain pipeline configuration and execution information.
+Strings are immutable, which means their individual characters cannot be changed in place.
 
-## 20. Key Points to Remember
+Example:
 
-1. Variables are names associated with values.
-2. Python does not require explicit variable type declarations.
-3. Python is dynamically typed.
-4. Variable names are case-sensitive.
-5. Use snake_case for variable naming.
-6. Avoid Python reserved keywords as variable names.
-7. Variables can be reassigned.
-8. Multiple variables can be assigned in one statement.
-9. Constants are conventionally written in uppercase.
-10. Variables are essential for data processing and ETL development.
+```python
+name = "Python"
 
-## 21. Interview Questions
+# name[0] = "J"  # This raises TypeError
+
+name = "J" + name[1:]
+
+print(name)
+```
+
+Output:
+
+```text
+Jython
+```
+
+This creates a new string and assigns it to the variable.
+
+We will study strings in detail in a separate topic.
+
+## 20. Sequence Data Types
+
+A sequence stores elements in a particular order.
+
+Important sequence types include list, tuple and range.
+
+### 20.1 List
+
+A list is an ordered and mutable collection.
+
+Mutable means its contents can be changed.
+
+Example:
+
+```python
+customers = ["Ravi", "Kumar", "Revanth"]
+
+customers.append("Arun")
+
+print(customers)
+```
+
+Output:
+
+```text
+['Ravi', 'Kumar', 'Revanth', 'Arun']
+```
+
+Important properties:
+- Ordered.
+- Mutable.
+- Allows duplicate elements.
+- Supports indexing.
+- Can contain different data types.
+
+### 20.2 Tuple
+
+A tuple is an ordered and immutable collection.
+
+Example:
+
+```python
+employee = ("Revanth", 25, "Data Engineering")
+
+print(employee)
+print(type(employee))
+```
+
+Output:
+
+```text
+('Revanth', 25, 'Data Engineering')
+<class 'tuple'>
+```
+
+Important properties:
+- Ordered.
+- Immutable.
+- Allows duplicates.
+- Supports indexing.
+
+A single-element tuple requires a trailing comma:
+
+```python
+value = (10,)
+```
+
+### 20.3 Range
+
+The `range()` function produces an immutable sequence of integers.
+
+Example:
+
+```python
+numbers = range(1, 6)
+
+print(list(numbers))
+```
+
+Output:
+
+```text
+[1, 2, 3, 4, 5]
+```
+
+Syntax:
+
+```python
+range(start, stop, step)
+```
+
+The stop value is excluded.
+
+Example:
+
+```python
+print(list(range(2, 11, 2)))
+```
+
+Output:
+
+```text
+[2, 4, 6, 8, 10]
+```
+
+Range is commonly used in loops.
+
+## 21. Set Data Types
+
+A set stores unique elements.
+
+### 21.1 Set
+
+Example:
+
+```python
+numbers = {10, 20, 20, 30}
+
+print(numbers)
+```
+
+Output contains:
+
+```text
+{10, 20, 30}
+```
+
+Important properties:
+- Unique elements.
+- Mutable.
+- Does not support positional indexing.
+- Does not guarantee a particular display order.
+
+Sets are useful for removing duplicates and performing membership checks.
+
+### 21.2 Frozenset
+
+A frozenset is an immutable set.
+
+Example:
+
+```python
+numbers = frozenset([10, 20, 30])
+
+print(numbers)
+```
+
+Its elements cannot be added or removed after creation.
+
+## 22. Dictionary Data Type – dict
+
+A dictionary stores data as key-value pairs.
+
+Example:
+
+```python
+employee = {
+    "name": "Revanth",
+    "age": 25,
+    "department": "Data Engineering"
+}
+
+print(employee["name"])
+print(employee["age"])
+```
+
+Output:
+
+```text
+Revanth
+25
+```
+
+Important properties:
+- Stores key-value pairs.
+- Keys must be unique.
+- Mutable.
+- Preserves insertion order.
+- Values can be duplicated.
+- Keys must be hashable.
+
+Dictionaries are particularly important for processing JSON and API responses.
+
+## 23. None Data Type – NoneType
+
+`None` represents the absence of a value.
+
+Example:
+
+```python
+result = None
+
+print(result)
+print(type(result))
+```
+
+Output:
+
+```text
+None
+<class 'NoneType'>
+```
+
+Common applications:
+- Missing values.
+- Uninitialized results.
+- Functions without an explicit return value.
+- Optional configuration settings.
+
+Use `is None` when checking for `None`.
+
+```python
+data = None
+
+if data is None:
+    print("No data available")
+```
+
+## 24. Mutable vs Immutable Data Types
+
+This is an important Python concept.
+
+**Mutable:** An object can be changed after it is created.
+
+**Immutable:** An object cannot be changed after it is created.
+
+| Data type | Mutable / Immutable |
+|---|---|
+| int | Immutable |
+| float | Immutable |
+| complex | Immutable |
+| bool | Immutable |
+| str | Immutable |
+| list | Mutable |
+| tuple | Immutable |
+| range | Immutable |
+| set | Mutable |
+| frozenset | Immutable |
+| dict | Mutable |
+
+Example of mutable data:
+
+```python
+numbers = [10, 20, 30]
+
+numbers.append(40)
+
+print(numbers)
+```
+
+Example of immutable data:
+
+```python
+name = "Python"
+
+name = name + " Programming"
+
+print(name)
+```
+
+The original string is not modified. A new string is created and assigned.
+
+## 25. Checking Data Types
+
+Python provides the `type()` function.
+
+Example:
+
+```python
+name = "Revanth"
+age = 25
+salary = 35000.50
+is_active = True
+
+print(type(name))
+print(type(age))
+print(type(salary))
+print(type(is_active))
+```
+
+Output:
+
+```text
+<class 'str'>
+<class 'int'>
+<class 'float'>
+<class 'bool'>
+```
+
+## 26. Checking Types Using isinstance()
+
+The `isinstance()` function checks whether an object belongs to a particular type or class.
+
+Example:
+
+```python
+age = 25
+
+print(isinstance(age, int))
+print(isinstance(age, str))
+```
+
+Output:
+
+```text
+True
+False
+```
+
+Unlike a simple exact type comparison, `isinstance()` also considers inheritance.
+
+It is often useful for validating incoming data.
+
+## 27. Variable Identity and Object References
+
+Python variable names refer to objects.
+
+The `id()` function returns an object's identity during its lifetime.
+
+Example:
+
+```python
+a = 100
+b = a
+
+print(a)
+print(b)
+print(id(a))
+print(id(b))
+```
+
+Both names refer to the same integer object in this example.
+
+For mutable objects, two variables can refer to the same object:
+
+```python
+a = [1, 2, 3]
+b = a
+
+b.append(4)
+
+print(a)
+print(b)
+```
+
+Output:
+
+```text
+[1, 2, 3, 4]
+[1, 2, 3, 4]
+```
+
+Both names refer to the same list.
+
+## 28. Python Data Types in Data Engineering
+
+### Example 1: Employee record
+
+```python
+employee = {
+    "employee_id": 101,
+    "employee_name": "Revanth",
+    "salary": 35000.50,
+    "is_active": True
+}
+```
+
+Different values represent different data types.
+
+### Example 2: Customer records
+
+```python
+customer_ids = [101, 102, 103, 104]
+```
+
+A list stores multiple customer IDs.
+
+### Example 3: Unique customer IDs
+
+```python
+customer_ids = [101, 102, 102, 103]
+
+unique_ids = set(customer_ids)
+
+print(unique_ids)
+```
+
+Sets remove duplicate values.
+
+### Example 4: API response
+
+```python
+api_response = {
+    "customer_id": 101,
+    "customer_name": "Revanth",
+    "orders": 5,
+    "is_active": True
+}
+```
+
+This dictionary represents a common JSON-style structure.
+
+### Example 5: ETL execution metadata
+
+```python
+pipeline_metadata = {
+    "pipeline_name": "SALES_ETL",
+    "source_table": "OSBSTD",
+    "target_table": "CUS_ORD_IVC_FCT",
+    "extracted_records": 50000,
+    "loaded_records": 48000,
+    "status": "Completed"
+}
+```
+
+This is an example of combining multiple data types in one data structure.
+
+## 29. Common Mistakes
+
+1. Using undefined variables.
+2. Confusing uppercase and lowercase variable names.
+3. Using Python keywords as variable names.
+4. Assuming `"100"` is an integer.
+5. Assuming lists and tuples are interchangeable.
+6. Trying to modify an immutable object.
+7. Assuming sets preserve element order.
+8. Assuming dictionary keys can be duplicated.
+9. Using `== None` instead of the recommended `is None`.
+10. Confusing a single-element tuple with an ordinary parenthesized value.
+
+## 30. Important Interview Questions
 
 1. What is a variable in Python?
 2. What is dynamic typing?
-3. Does Python require variable declaration?
-4. What is the difference between assignment and reassignment?
-5. What is the difference between `=` and `==`?
-6. Is Python case-sensitive?
-7. What are the rules for naming variables?
-8. What is snake_case?
-9. How do you assign multiple variables in one statement?
-10. What are constants in Python?
-11. What happens when you access an undefined variable?
-12. How do you check the type of a variable?
-13. What is variable unpacking?
-14. What are augmented assignment operators?
-15. How are variables useful in ETL pipelines?
+3. What are Python identifiers?
+4. What are the variable naming rules?
+5. What is the difference between mutable and immutable objects?
+6. What are Python's built-in data types?
+7. What is the difference between int and float?
+8. What is a Boolean data type?
+9. What is the difference between list and tuple?
+10. What is the difference between set and frozenset?
+11. What is a dictionary?
+12. Can a dictionary contain duplicate keys?
+13. What is NoneType?
+14. What is the difference between type() and isinstance()?
+15. What does id() return?
+16. What is variable unpacking?
+17. What is dynamic typing versus static typing?
+18. Why are dictionaries useful for JSON processing?
+19. Why are sets useful in data processing?
+20. Which Python data types are mutable?
 
----
+## 31. Quick Revision
 
-**End of Topic 01 – Python Variables**
+| Concept | Important point |
+|---|---|
+| Variable | Name referring to a value |
+| Assignment | `x = 10` |
+| Reassignment | Assigning a new value |
+| Dynamic typing | Type determined at runtime |
+| int | Whole numbers |
+| float | Decimal numbers |
+| complex | Complex numbers |
+| bool | True or False |
+| str | Text |
+| list | Ordered, mutable collection |
+| tuple | Ordered, immutable collection |
+| range | Immutable integer sequence |
+| set | Unique elements |
+| frozenset | Immutable set |
+| dict | Key-value pairs |
+| None | Absence of a value |
+| type() | Returns object's type |
+| isinstance() | Checks type membership |
+| id() | Returns object identity |
 
-Next topic: Python Data Types and Type Conversion.
+**End of Topic 01 – Variables and Data Types**
