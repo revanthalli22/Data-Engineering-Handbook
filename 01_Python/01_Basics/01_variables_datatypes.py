@@ -1,49 +1,66 @@
-# ==========================================
-# PYTHON VARIABLES - EXAMPLES
-# ==========================================
 
-# 1. Basic variable assignment
+# ============================================================
+# PYTHON VARIABLES AND DATA TYPES - COMPLETE EXAMPLES
+# ============================================================
+
+print("\n1. BASIC VARIABLES")
+
 name = "Revanth"
 age = 25
 salary = 35000.50
+is_active = True
 
-print("Basic Variables")
-print(name)
-print(age)
-print(salary)
+print(name, age, salary, is_active)
 
 
-# 2. Reassignment
+print("\n2. VARIABLE REASSIGNMENT")
+
 records = 1000
-print("Initial records:", records)
+print("Initial:", records)
 
 records = 2500
-print("Updated records:", records)
+print("Updated:", records)
 
 
-# 3. Dynamic typing
+print("\n3. DYNAMIC TYPING")
+
 value = 100
 print(value, type(value))
 
 value = "Python"
 print(value, type(value))
 
+value = 25.5
+print(value, type(value))
 
-# 4. Multiple assignment
-employee_name, department, city = "Revanth", "Data Engineering", "Chennai"
+
+print("\n4. VARIABLE NAMING")
+
+employee_name = "Revanth"
+total_records = 5000
+source_database = "PostgreSQL"
 
 print(employee_name)
-print(department)
-print(city)
+print(total_records)
+print(source_database)
 
 
-# 5. Same value assignment
+print("\n5. MULTIPLE ASSIGNMENT")
+
+name, age, city = "Revanth", 25, "Chennai"
+
+print(name, age, city)
+
+
+print("\n6. SAME VALUE ASSIGNMENT")
+
 a = b = c = 100
 
 print(a, b, c)
 
 
-# 6. Variable unpacking
+print("\n7. VARIABLE UNPACKING")
+
 employee = ("Revanth", 25, "Data Engineering")
 
 name, age, department = employee
@@ -53,44 +70,187 @@ print(age)
 print(department)
 
 
-# 7. Updating variables
-total_records = 1000
-total_records = total_records + 500
+print("\n8. AUGMENTED ASSIGNMENT")
 
-print("Total records:", total_records)
+number = 10
+
+number += 5
+print(number)
+
+number -= 3
+print(number)
+
+number *= 2
+print(number)
 
 
-# 8. Augmented assignment
-loaded_records = 1000
+print("\n9. CONSTANTS")
 
-loaded_records += 500
-
-print("Loaded records:", loaded_records)
-
-
-# 9. Constants
+PI = 3.14159
 MAX_RETRIES = 3
-DATABASE_NAME = "customer_db"
 
-print(MAX_RETRIES)
-print(DATABASE_NAME)
+print(PI, MAX_RETRIES)
 
 
-# 10. Data Engineering example
-source_database = "PostgreSQL"
-target_database = "Azure SQL"
+print("\n10. NUMERIC DATA TYPES")
 
-extracted_records = 50000
-loaded_records = 48000
-failed_records = 2000
+integer_value = 100
+float_value = 25.5
+complex_value = 2 + 3j
 
-pipeline_status = "Completed"
+print(integer_value, type(integer_value))
+print(float_value, type(float_value))
+print(complex_value, type(complex_value))
 
-print("\n========== ETL REPORT ==========")
-print("Source:", source_database)
-print("Target:", target_database)
-print("Extracted:", extracted_records)
-print("Loaded:", loaded_records)
-print("Failed:", failed_records)
-print("Status:", pipeline_status)
-print("================================")
+
+print("\n11. BOOLEAN DATA TYPE")
+
+is_active = True
+is_deleted = False
+
+print(is_active, type(is_active))
+print(is_deleted, type(is_deleted))
+
+
+print("\n12. STRING DATA TYPE")
+
+name = "Revanth"
+company = 'GainInsights'
+description = """Python is useful
+for Data Engineering."""
+
+print(name)
+print(company)
+print(description)
+
+
+print("\n13. LIST DATA TYPE")
+
+customers = ["Ravi", "Kumar", "Revanth"]
+
+customers.append("Arun")
+
+print(customers)
+
+
+print("\n14. TUPLE DATA TYPE")
+
+employee = ("Revanth", 25, "Data Engineering")
+
+print(employee)
+print(type(employee))
+
+
+print("\n15. RANGE DATA TYPE")
+
+numbers = range(1, 6)
+
+print(list(numbers))
+
+
+print("\n16. SET DATA TYPE")
+
+numbers = {10, 20, 20, 30}
+
+print(numbers)
+
+
+print("\n17. FROZENSET DATA TYPE")
+
+numbers = frozenset([10, 20, 30])
+
+print(numbers)
+
+
+print("\n18. DICTIONARY DATA TYPE")
+
+employee = {
+    "name": "Revanth",
+    "age": 25,
+    "department": "Data Engineering"
+}
+
+print(employee)
+print(employee["name"])
+
+
+print("\n19. NONE DATA TYPE")
+
+result = None
+
+print(result)
+print(type(result))
+
+
+print("\n20. MUTABLE OBJECT")
+
+numbers = [10, 20, 30]
+
+numbers.append(40)
+
+print(numbers)
+
+
+print("\n21. IMMUTABLE OBJECT")
+
+name = "Python"
+
+name = name + " Programming"
+
+print(name)
+
+
+print("\n22. TYPE FUNCTION")
+
+name = "Revanth"
+age = 25
+salary = 35000.50
+is_active = True
+
+print(type(name))
+print(type(age))
+print(type(salary))
+print(type(is_active))
+
+
+print("\n23. ISINSTANCE FUNCTION")
+
+age = 25
+
+print(isinstance(age, int))
+print(isinstance(age, str))
+
+
+print("\n24. OBJECT IDENTITY")
+
+a = [1, 2, 3]
+b = a
+
+print(id(a))
+print(id(b))
+
+b.append(4)
+
+print(a)
+print(b)
+
+
+print("\n25. DATA ENGINEERING EXAMPLE")
+
+pipeline_metadata = {
+    "pipeline_name": "SALES_ETL",
+    "source_table": "OSBSTD",
+    "target_table": "CUS_ORD_IVC_FCT",
+    "extracted_records": 50000,
+    "loaded_records": 48000,
+    "status": "Completed"
+}
+
+print("Pipeline:", pipeline_metadata["pipeline_name"])
+print("Source:", pipeline_metadata["source_table"])
+print("Target:", pipeline_metadata["target_table"])
+print("Extracted:", pipeline_metadata["extracted_records"])
+print("Loaded:", pipeline_metadata["loaded_records"])
+print("Status:", pipeline_metadata["status"])
+
+print("\nVARIABLES AND DATA TYPES COMPLETED")
